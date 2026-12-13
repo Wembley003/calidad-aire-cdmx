@@ -1,0 +1,11 @@
+# Datos intermedios y pesados: se regeneran con bash scripts/run_all.sh
+data/bronze/
+data/silver/
+.pytest-tmp/
+__pycache__/
+*.pyc
+# Artefactos del parseo del PDF (se regeneran con pdftotext; el CSV final está en data/clean/)
+data/interim/contingencias-bbox.html
+data/interim/contingencias.txt
+data/interim/informe2023.txt
+.pytest_cache/

@@ -1,0 +1,166 @@
+<?xml version='1.0' encoding='utf-8'?>
+<workbook version="18.1" source-platform="win" source-product="Tableau Desktop" source-version="2018.1.0">
+  <datasources>
+    <datasource caption="Gold Serie Zmvm O3 Pm25" inline="true" name="textscan.1" version="18.1">
+      <connection class="textscan" directory="../data/clean" filename="gold_serie_zmvm_o3_pm25.csv" />
+      <column datatype="date" name="[fecha]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[contaminante]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[unidad]" role="dimension" type="ordinal" />
+      <column datatype="real" name="[media_zmvm]" role="measure" type="quantitative" />
+      <column datatype="real" name="[max_zmvm]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[n_estaciones]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[estaciones_exceden]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Number of Records]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="1" />
+      </column>
+    </datasource>
+    <datasource caption="Gold Excedencias Mensual" inline="true" name="textscan.2" version="18.1">
+      <connection class="textscan" directory="../data/clean" filename="gold_excedencias_mensual.csv" />
+      <column datatype="string" name="[mes]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[contaminante]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[unidad]" role="dimension" type="ordinal" />
+      <column datatype="integer" name="[dias_excedencia]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[estacion_dias_excedencia]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[estaciones_distintas]" role="measure" type="quantitative" />
+      <column datatype="real" name="[max_1h_maximo]" role="measure" type="quantitative" />
+      <column datatype="real" name="[media_24h_maxima]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Number of Records]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="1" />
+      </column>
+    </datasource>
+    <datasource caption="Gold Estaciones Resumen" inline="true" name="textscan.3" version="18.1">
+      <connection class="textscan" directory="../data/clean" filename="gold_estaciones_resumen.csv" />
+      <column datatype="string" name="[estacion]" role="dimension" type="ordinal" />
+      <column datatype="integer" name="[dias_totales]" role="measure" type="quantitative" />
+      <column datatype="real" name="[pct_completitud]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[dias_excedencia_total]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[dias_excedencia_o3]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[dias_excedencia_pm25]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[dias_excedencia_pm10]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[dias_excedencia_no2]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[dias_excedencia_so2]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[dias_excedencia_co]" role="measure" type="quantitative" />
+      <column datatype="string" name="[peor_contaminante]" role="dimension" type="ordinal" />
+      <column datatype="real" name="[media_pm25]" role="measure" type="quantitative" />
+      <column datatype="real" name="[media_pm10]" role="measure" type="quantitative" />
+      <column datatype="real" name="[max_o3_1h]" role="measure" type="quantitative" />
+      <column datatype="string" name="[estacion_nombre]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[entidad]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[alcaldia_municipio]" role="dimension" type="ordinal" />
+      <column datatype="real" name="[latitud]" role="measure" type="quantitative" />
+      <column datatype="real" name="[longitud]" role="measure" type="quantitative" />
+      <column datatype="string" name="[lugar_geocodificado]" role="dimension" type="ordinal" />
+      <column datatype="string" name="[fuente_coordenadas]" role="dimension" type="ordinal" />
+      <column datatype="integer" name="[Number of Records]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="1" />
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Serie temporal O3 y PM2.5">
+      <table>
+        <view>
+          <datasource-dependencies datasource="textscan.1">
+            <column datatype="date" name="[fecha]" role="dimension" type="ordinal" />
+            <column datatype="string" name="[contaminante]" role="dimension" type="ordinal" />
+            <column datatype="real" name="[max_zmvm]" role="measure" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="mark">
+            <format attr="color" value="#4e79a7" />
+          </style-rule>
+        </style>
+        <rows>AVG([max_zmvm])</rows>
+        <cols>[fecha]</cols>
+        <pane>
+          <mark class="Line" />
+          <encodings>
+            <color column="[contaminante]" />
+          </encodings>
+        </pane>
+      </table>
+    </worksheet>
+    <worksheet name="Excedencias por mes y contaminante">
+      <table>
+        <view>
+          <datasource-dependencies datasource="textscan.2">
+            <column datatype="string" name="[mes]" role="dimension" type="ordinal" />
+            <column datatype="string" name="[contaminante]" role="dimension" type="ordinal" />
+            <column datatype="integer" name="[dias_excedencia]" role="measure" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="mark">
+            <format attr="color" value="#4e79a7" />
+          </style-rule>
+        </style>
+        <rows>SUM([dias_excedencia])</rows>
+        <cols>[mes]</cols>
+        <pane>
+          <mark class="Bar" />
+          <encodings>
+            <color column="[contaminante]" />
+          </encodings>
+        </pane>
+      </table>
+    </worksheet>
+    <worksheet name="Estaciones: días de excedencia">
+      <table>
+        <view>
+          <datasource-dependencies datasource="textscan.3">
+            <column datatype="string" name="[estacion]" role="dimension" type="ordinal" />
+            <column datatype="string" name="[peor_contaminante]" role="dimension" type="ordinal" />
+            <column datatype="integer" name="[dias_excedencia_total]" role="measure" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="mark">
+            <format attr="color" value="#4e79a7" />
+          </style-rule>
+        </style>
+        <rows>[estacion]</rows>
+        <cols>SUM([dias_excedencia_total])</cols>
+        <pane>
+          <mark class="Bar" />
+          <encodings>
+            <color column="[peor_contaminante]" />
+          </encodings>
+        </pane>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Calidad del aire CDMX — tablero">
+      <style>
+        <style-rule element="dashboard">
+          <format attr="color" value="#ffffff" />
+        </style-rule>
+      </style>
+      <zones>
+        <zone h="100000" id="1" type="layout-basic" w="100000" x="0" y="0">
+          <zone h="100000" id="2" type="layout-flow" w="100000" x="0" y="0">
+            <zone h="33333" id="3" name="Serie temporal O3 y PM2.5" type="layout-basic" w="100000" x="0" y="0">
+              <view name="Serie temporal O3 y PM2.5" />
+            </zone>
+            <zone h="33333" id="4" name="Excedencias por mes y contaminante" type="layout-basic" w="100000" x="0" y="0">
+              <view name="Excedencias por mes y contaminante" />
+            </zone>
+            <zone h="33333" id="5" name="Estaciones: días de excedencia" type="layout-basic" w="100000" x="0" y="0">
+              <view name="Estaciones: días de excedencia" />
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class="worksheet" h="900" maximized="true" name="Serie temporal O3 y PM2.5" w="1400" x="0" y="0" />
+    <window class="worksheet" h="900" maximized="true" name="Excedencias por mes y contaminante" w="1400" x="0" y="0" />
+    <window class="worksheet" h="900" maximized="true" name="Estaciones: días de excedencia" w="1400" x="0" y="0" />
+    <window class="dashboard" h="900" maximized="true" name="Calidad del aire CDMX — tablero" w="1400" x="0" y="0" />
+  </windows>
+</workbook>
